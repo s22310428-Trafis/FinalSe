@@ -11,5 +11,7 @@ public class Trainer {
     private String id;
     private String name;
     private String specialty;
-    private String image;
+    private String image; // Stores Base64 or URL
+    private String description;
+    private String experience;
 }

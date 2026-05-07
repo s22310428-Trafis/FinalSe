@@ -49,6 +49,12 @@ public class FitnessController {
         return "Trainer saved at: " + firestoreService.saveTrainer(trainer);
     }
 
+    @PutMapping("/trainers/{id}")
+    public String updateTrainer(@PathVariable String id, @RequestBody Trainer trainer) throws ExecutionException, InterruptedException {
+        trainer.setId(id);
+        return "Trainer updated at: " + firestoreService.saveTrainer(trainer);
+    }
+
     @DeleteMapping("/trainers/{id}")
     public String deleteTrainer(@PathVariable String id) throws ExecutionException, InterruptedException {
         return "Trainer deleted at: " + firestoreService.deleteTrainer(id);
